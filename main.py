@@ -37,16 +37,19 @@ MAX_CHARS = 1000
 def validate_plan(text: str) -> None:
     """Check the plan is 1 to 1000 characters and covers all seven days.
 
+    The file on disk carries one trailing newline, so the check counts
+    it too: the gate reads the file, not the bare string.
+
     Exits non-zero with a clear error if a check fails, so a bad
     plan never reaches the output file.
     """
     if not text.strip():
         print("error: plan must not be only whitespace", file=sys.stderr)
         sys.exit(1)
-    if len(text) > MAX_CHARS:
+    if len(text) + 1 > MAX_CHARS:
         print(
-            f"error: plan must be at most {MAX_CHARS} characters, "
-            f"got {len(text)}",
+            f"error: plan file must be at most {MAX_CHARS} characters "
+            f"including its trailing newline, got {len(text) + 1}",
             file=sys.stderr,
         )
         sys.exit(1)
